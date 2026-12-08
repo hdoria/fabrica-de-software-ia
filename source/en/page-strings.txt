@@ -1,0 +1,155 @@
+=== HERO / NAV / QUIZ ===
+# Build your ownAI software factory
+A free course from zero, in 10 steps. Every prompt and command is ready to copy.
+I'm new to coding agentsI already use AI agents
+Start step 1Download coding.md
+## Order of trust, from the ground up
+start hereYour codeChecksProofA little proseThe factory
+## Your code
+Clean code is the agent's biggest input. It copies what it sees.
+Learn it in steps 2 and 3
+2Set up your agent
+3Give the agent the right contextStart step 2
+## Where should you start?
+Eight yes or no questions, one for each thing the course teaches. Your first “Not yet” is the step to start with.
+Have you run a coding agent in your own project?
+YesNot yet
+Does your project have a CLAUDE.md or AGENTS.md the agent reads?
+YesNot yet
+Do you write a spec before the agent codes?
+YesNot yet
+Does each session do one small task?
+YesNot yet
+Can the agent run tests and check its own work?
+YesNot yet
+Do you use skills or hooks?
+YesNot yet
+Does a fresh reviewer check every diff?
+YesNot yet
+Do several agents work at once, in separate worktrees?
+YesNot yet
+Answer the questions and your first step shows up here.
+## The 10 steps
+A free course in 10 steps: from your first coding agent to a small software factory where agents pick tasks, write code, test it, review it and merge it with guardrails.
+It is for total beginners who have never used a coding agent, and for developers who already code with AI and want to reach the factory level.
+New to coding agents? Start at Step 1 and go in order. Already using Claude Code, Codex, Antigravity, Cursor or Copilot? Jump to Step 6.
+[DIAGRAM: you]
+Vibe coding
+AI coding
+Agentic engineering
+Software factory
+Step 1: The ladder
+Step 2: Set up your agent
+Step 3: Give the agent the right context
+Step 4: Plan before code
+Step 5: Build in small steps
+Step 6: Feedback loops
+Step 7: Skills, slash commands, hooks, MCP
+Step 8: Review, debug and stay safe
+Step 9: Parallel, AFK and cloud agents
+Step 10: Your software factory
+[DIAGRAM: you]
+Vibe coding
+AI coding
+Agentic engineering
+Software factory
+Step 1: The ladder
+Step 2: Set up your agent
+Step 3: Give the agent the right context
+Step 4: Plan before code
+Step 5: Build in small steps
+Step 6: Feedback loops
+Step 7: Skills, slash commands, hooks, MCP
+Step 8: Review, debug and stay safe
+Step 9: Parallel, AFK and cloud agents
+Step 10: Your software factory
+Start with step 1Download coding.md
+## Set up your project in one command
+Run it inside your project folder. It adds four files and never overwrites one you already have.
+macOS / LinuxWindows
+
+=== PER STEP: goal line, diagram labels (desktop), caption ===
+
+## The ladder: from vibe coding to a software factory
+GOAL: After this step you can name your level on the ladder and say what you still do yourself.
+LABELS: [DIAGRAM: software factory | tasks in, merged PRs out, you own the checks | agentic engineering | agents write most; you plan and verify | AI coding | the agent writes parts, you review everything | vibe coding | you stop reading the code | you are here | the ten stepsclimb to here]
+CAPTION: The ladder has four rungs, from vibe coding at the bottom to a software factory at the top.
+
+## Set up your agent
+GOAL: After this step you can run a coding agentcoding agentAn AI that works inside your project. It reads your files, edits them and runs commands, and you tell it what to build in plain words. in your project, with gitgitA program that saves every version of your project. With it you can see what changed, undo a bad edit and keep separate lines of work. as your safety net.
+LABELS: [DIAGRAM: $ claude | you accept | your project | under git from the start | agent in the terminal | you approve each edit | a commit per change | your safety net | rewind to any commit]
+CAPTION: Your project sits under git, the agent works in the terminal, and every change you accept becomes a commit you can rewind to.
+
+## Give the agent the right context
+GOAL: After this step you can give your agent a short contextcontext windowEverything the agent can see at once: your messages, the files it read and the output of its commands. It has a size limit, and the agent gets worse as it fills up. file that says how to build, how to test and what "done" means.
+LABELS: [DIAGRAM: goes in | CLAUDE.md | or AGENTS.md | under 200 lines | how to run it | how to test it | rules it can't find | what done means | stays out | what the code shows | how each file works | the folder layout | it can read thesein the code itself | every session | the agent | knows how to buildand how to check]
+CAPTION: The context file holds what the agent cannot find on its own, like how to run and test the project, and leaves out what the code already shows.
+
+## Plan before code
+GOAL: After this step you can start every feature from a specspecA short written plan for one feature: what it should do and how you will know it works. The agent interviews you and writes it, then a fresh session builds from it. the agent wrote with you, split into small ticketsticketOne small piece of work written down, often as a GitHub issue, with a clear test for when it is done. Give the agent one
+LABELS: [DIAGRAM: a question | your answer | SPEC.md | $ /clear | grill me | it asks until itcan write the spec | the spec | written bythe agent | small tickets | thin slices,one per session | fresh session | builds from the spec | next ticket]
+CAPTION: The agent interviews you, writes SPEC.md, splits it into small tickets, and a fresh session builds one ticket at a time.
+
+## Build in small steps
+GOAL: After this step you can make each session do one small, checkable thing and hand off cleanly to the next.
+LABELS: [DIAGRAM: success criteria | tests pass | the behaviour works | nothing else changed | one task | build, test, fix | until every box is ticked | task done | handoff | what the nextsession needs | next task | fresh session | starts from the note]
+CAPTION: Each session takes one task and loops until the success criteria pass, then leaves a handoff note for the next fresh session.
+
+## Feedback loops: make the agent prove it works
+GOAL: After this step you can make the agent check its own work and show you the evidence.
+LABELS: [DIAGRAM: Agent writesthe code | Runs the checks | tests, lint andthe app itself | Shows proof | a screenshot orthe command output | pass | fail: the error goes back in | Done means proof | you can see,not “it compiles”]
+CAPTION: The agent writes code and runs the checks; a failure sends the error back in, and a pass ends with proof you can see.
+
+## Skills, slash commands, hooks, MCP
+GOAL: After this step you can install ready skillsskillA folder with a SKILL.md file of instructions, sometimes with scripts, that the agent loads when a task needs it. Install ready ones, or write your own for work you repeat., add hookshookA script your agent runs on its own at a set moment, such as before a command or when it wants to stop. A written rule can be ignored, but a hook runs every time. a
+LABELS: [DIAGRAM: Skills | know-how the agentloads when it fits | Slash commands | one word startsa routine you saved | Hooks | rules that runevery single time | MCP | outside tools likea browser or docs | Your agent | A rule that cannot bendgoes in a hook]
+CAPTION: Skills, slash commands, hooks and MCP servers each plug into your agent and give it more to work with.
+
+## Review, debug and stay safe
+GOAL: After this step you can make sure nothing merges without an independent check, and roll back any change.
+LABELS: [DIAGRAM: SPEC.md | Your diff | the changethe agent made | A fresh reviewer | never saw the chat,checks it against the spec | You decide | what merges | Undo any step: /rewind, or roll back with git | rm -rf | a hook stops itbefore it runs]
+CAPTION: A fresh reviewer checks your diff against the spec before you decide, any step can be undone, and a hook stops rm -rf before it runs.
+
+## Parallel, AFK and cloud agents
+GOAL: After this step you can run several agents at once, also while you sleep, without them stepping on each other.
+LABELS: [DIAGRAM: Day shift | You plan | and writethe tickets | Night shift | Agent 1, in its own worktree | Agent 2, in its own worktree | Agent 3, in its own worktree | main branch | All three build at the same time]
+CAPTION: In the day you plan and write tickets; at night three agents build at the same time, each in its own worktree, and their work merges into main.
+
+## Your software factory
+GOAL: After this step you can feed tasks in and get verified PRspull requestA request to merge a set of changes into the main code. It shows the diff, runs the checks and collects review comments before anything is merged. out, while the codebase gets better on its own.
+LABELS: [DIAGRAM: Ticket in | Plan | Code | Test | Review | Merge | test or review fails: back to code | Low risk merges itself.The rest waits for you. | After every miss, improve the checks.]
+CAPTION: A ticket moves through plan, code, test, review and merge; failures go back to code, low risk work merges itself, and every miss improves the checks.
+
+=== GLOSSARY ===
+## Words used in this course
+The first time the course uses one of these words, it has dots under it. Tap or click it to read what it means, or read them all here.
+AFKAway from keyboard. Agents work through tickets on their own while you are gone, and you read the results when you are back. It only works once your checks are strong.Learnt in step 9
+agentic engineeringAgents write most of the code while you plan, direct and check their work. Karpathy picked this name in 2026 for the professional way to build with agents.Learnt in step 1
+AGENTS.mdThe same idea as CLAUDE.md, under a shared name that Codex, Copilot and many other agents read. Keep it short: how to build, test and run the project.Learnt in step 3
+CIContinuous integration: a server that runs your tests and checks on every push or pull request, so you see a failure before anything is merged.Learnt in step 8
+CLAUDE.mdA text file at the top of your project that Claude Code reads at the start of every session. Put in it the commands to build and test, and the rules the agent keeps missing.Learnt in step 3
+coding agentAn AI that works inside your project. It reads your files, edits them and runs commands, and you tell it what to build in plain words.Learnt in step 2
+commitA saved snapshot of your project in git, with a short note on what changed. If the agent breaks something, you go back to the last commit.Learnt in step 2
+context windowEverything the agent can see at once: your messages, the files it read and the output of its commands. It has a size limit, and the agent gets worse as it fills up.Learnt in step 3
+diffThe exact lines a change added and removed. Reading the diff is how you see what the agent really did, including edits you did not ask for.Learnt in step 8
+gitA program that saves every version of your project. With it you can see what changed, undo a bad edit and keep separate lines of work.Learnt in step 2
+handoffA short note the agent writes before a session ends: what is done, what is next and which files matter. The next fresh session reads it and carries on without you explaining again.Learnt in step 5
+headlessRunning the agent from one command with no chat window, for example claude -p "...". Set limits on turns and spend, because nobody is watching.Learnt in step 9
+hookA script your agent runs on its own at a set moment, such as before a command or when it wants to stop. A written rule can be ignored, but a hook runs every time.Learnt in step 7
+lint ruleAn automatic check that scans the code for a pattern you banned and flags it on every run. Turn a correction you keep repeating into a lint rule, and the agent gets caught every time.Learnt in step 6
+MCPModel Context Protocol, a standard way to plug outside tools into your agent, such as a real browser, Notion or up-to-date library docs. Each tool runs as an MCP server that the agent can call.Learnt in step 7
+plan modeA mode where the agent reads your code and proposes a plan but edits nothing. You fix the plan first, then let it build.Learnt in step 4
+pull requestA request to merge a set of changes into the main code. It shows the diff, runs the checks and collects review comments before anything is merged.Learnt in step 8
+Ralph loopA script that gives the agent the same prompt again and again. Each pass does one task in fresh context and saves its progress to files. It comes from Geoffrey Huntley; run it only inside a sandbox.Learnt in step 9
+repoShort for repository. It is your project folder plus the full history that git keeps of it.Learnt in step 2
+sandboxA walled-off place to run an agent, such as a container, where its commands can only reach what you allow. Run any loop that skips permission checks inside one.Learnt in step 9
+skillA folder with a SKILL.md file of instructions, sometimes with scripts, that the agent loads when a task needs it. Install ready ones, or write your own for work you repeat.Learnt in step 7
+slash commandA shortcut you type in the agent chat, starting with a slash, such as /plan or /handoff. It runs a built-in action or a saved prompt.Learnt in step 7
+software factoryTasks go in and merged pull requests come out. Agents plan, write, test and review the code, and your job is the checks around them.Learnt in step 10
+specA short written plan for one feature: what it should do and how you will know it works. The agent interviews you and writes it, then a fresh session builds from it.Learnt in step 4
+subagentA helper agent that your main agent starts for one job, such as searching the code. It works in its own fresh context and sends back a short answer, so your main session stays clean.Learnt in step 3
+TDDTest-driven development. You have the agent write a test that fails first, then only the code that makes it pass. The passing test is the proof that the change works.Learnt in step 6
+ticketOne small piece of work written down, often as a GitHub issue, with a clear test for when it is done. Give the agent one ticket per session.Learnt in step 4
+tracer bulletA thin slice of a feature that runs through every layer, from the screen to the data, and works end to end. You build slice by slice instead of one whole layer at a time.Learnt in step 4
+vibe codingYou describe what you want and accept the AI's code without reading it. Andrej Karpathy named it in February 2025 and meant it for throwaway weekend projects.Learnt in step 1
+worktreeA second working folder for the same git repo, on its own branch. Give each agent its own worktree, so agents working at the same time never share a folder.Learnt in step 9

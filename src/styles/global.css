@@ -1,0 +1,334 @@
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+/* Hugo's palette: Paper canvas, Graphite ink, one primary (Indigo) and role colors in small doses. */
+:root {
+  --paper: #f3f1ec;
+  --surface: #fbf6ed;
+  --line: #d9d7d2;
+  --ink: #1f1e1c;
+  --ink-soft: #6d6c69;
+  --indigo: #3a4fd1;
+  --indigo-soft: #e4ebfe;
+  --sage: #6e8a6a;
+  --coral: #e2664b;
+  --amber: #e0a23a;
+  --sky: #4c93c9;
+  --crimson: #c23b3b;
+  --stone: #89867e;
+  --code-bg: #ecebe8;
+  --sans: 'Geist Variable', system-ui, sans-serif;
+  --mono: 'Geist Mono Variable', ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #1f1e1c;
+    --surface: #252420;
+    --line: #3c3a36;
+    --ink: #ecebe8;
+    --ink-soft: #a3a19f;
+    --indigo: #7e9aff;
+    --indigo-soft: #202e84;
+    --sage: #90aa8d;
+    --coral: #ec7e65;
+    --amber: #e5b46c;
+    --sky: #6ba8d9;
+    --crimson: #f17771;
+    --stone: #a5a199;
+    --code-bg: #2b2a27;
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 120px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.6;
+  font-feature-settings: 'ss01';
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-color: var(--ink);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+}
+
+:not(pre) > code {
+  font-size: 0.86em;
+  background: var(--code-bg);
+  padding: 0.08em 0.35em;
+  border-radius: 5px;
+}
+
+.wrap {
+  width: min(1200px, 100% - 32px);
+  margin-inline: auto;
+}
+
+/* Buttons: Popcode pill, primary in Indigo */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--indigo);
+  background: var(--indigo);
+  color: #fff;
+  font: 500 15px/1 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn::after {
+  content: '→';
+  transition: transform 0.15s ease;
+}
+
+.btn:hover::after {
+  transform: translateX(3px);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+.btn.plain::after {
+  content: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .btn:not(.ghost) {
+    color: #10175f;
+  }
+}
+
+/* Sketches */
+.sketch {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sk-label {
+  fill: var(--ink);
+  font-family: var(--sans);
+  paint-order: stroke fill;
+  stroke: var(--paper);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+.sk-soft {
+  fill: var(--ink-soft);
+}
+
+.sk-plain {
+  stroke: none;
+}
+
+.sk-mono {
+  font-family: var(--mono);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .js [data-draw] .mk-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .js [data-draw] .mk-fill,
+  .js [data-draw] .mk-dash,
+  .js [data-draw] .sk-label {
+    opacity: 0;
+  }
+  .js [data-draw].drawn .mk-line {
+    animation: draw 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    animation-delay: calc(min(var(--i), 40) * 18ms);
+  }
+  .js [data-draw].drawn .mk-fill,
+  .js [data-draw].drawn .mk-dash,
+  .js [data-draw].drawn .sk-label {
+    animation: fade 0.5s ease forwards;
+    animation-delay: calc(min(var(--i, 20), 40) * 18ms + 120ms);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade {
+  to {
+    opacity: 1;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Prose rendered from the course markdown */
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 14px;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.2em;
+}
+.prose li {
+  margin-bottom: 8px;
+}
+.prose li::marker {
+  color: var(--ink-soft);
+}
+.prose blockquote {
+  margin: 0 0 14px;
+  padding-left: 14px;
+  border-left: 3px solid var(--line);
+  color: var(--ink-soft);
+}
+.prose h4 {
+  font-size: 18px;
+  margin: 20px 0 8px;
+}
+.ready p:has(> strong:first-child > code) {
+  margin: 26px 0 8px;
+}
+.ready p > strong:first-child > code {
+  font-size: 15px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 3px 8px;
+}
+.sources {
+  font-size: 16px;
+}
+
+.code {
+  margin: 10px 0 18px;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--code-bg);
+}
+.code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 6px 6px 14px;
+  font: 500 12.5px/1 var(--mono);
+  color: var(--ink-soft);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.copy {
+  font: 500 13.5px/1 var(--sans);
+  height: 30px;
+  min-width: 72px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+.code pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.6;
+  max-height: 520px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+/* Glossary terms */
+.term {
+  all: unset;
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--ink-soft);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+.term:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.pop {
+  position: absolute;
+  z-index: 50;
+  padding: 14px 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--indigo) 28%, transparent);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.pop p {
+  margin: 0 0 6px;
+}
+.pop a {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}

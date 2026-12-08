@@ -1,0 +1,20 @@
+{
+  "name": "fabrica-de-software-ia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "astro": "^7.4.14",
+    "marked": "^18.4.1",
+    "roughjs": "^4.6.6"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

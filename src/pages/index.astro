@@ -1,0 +1,586 @@
+---
+import '../styles/global.css';
+import SketchSvg from '../components/SketchSvg.astro';
+import StepSection from '../components/StepSection.astro';
+import { loadCourse, md, tools } from '../lib/course';
+import { loadPageStrings } from '../lib/page-strings';
+import { applyGlossary } from '../lib/glossary';
+import { trustLayers, trustStack, climb, rungs, progressBox } from '../diagrams/hero';
+
+const course = loadCourse();
+const page = loadPageStrings();
+const glossary = applyGlossary(page.glossary);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const siteUrl = `https://hdoria.github.io${base}`;
+const original = 'https://ai-software-factory.fullist.dev';
+const stack = trustStack();
+const ladder = climb();
+const boxes = Array.from({ length: 10 }, (_, i) => ({ empty: progressBox(false, 300 + i), full: progressBox(true, 300 + i) }));
+
+const quiz = [
+  { q: 'Você já rodou um agente de código no seu próprio projeto?', step: 2 },
+  { q: 'Seu projeto tem um CLAUDE.md ou AGENTS.md que o agente lê?', step: 3 },
+  { q: 'Você escreve uma spec antes de o agente programar?', step: 4 },
+  { q: 'Cada sessão faz uma tarefa pequena?', step: 5 },
+  { q: 'O agente consegue rodar os testes e conferir o próprio trabalho?', step: 6 },
+  { q: 'Você usa skills ou hooks?', step: 7 },
+  { q: 'Um revisor novo confere cada diff?', step: 8 },
+  { q: 'Vários agentes trabalham ao mesmo tempo, em worktrees separadas?', step: 9 },
+];
+
+const description = 'Curso gratuito em 10 passos, do primeiro agente de código a uma pequena fábrica de software. Tradução e adaptação para o português de AI Software Factory.';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fábrica de software com IA</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content="Fábrica de software com IA, do zero" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={siteUrl} />
+    <link rel="icon" href={`${base}/icon.svg`} type="image/svg+xml" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip sr-only" href="#conteudo">Pular para o conteúdo</a>
+
+    <div class="credit-bar">
+      <div class="wrap">
+        Tradução e adaptação para o português de <a href={original} target="_blank" rel="noopener"><em>AI Software Factory</em></a>, curso gratuito de <a href="https://x.com/0xCodila" target="_blank" rel="noopener">@0xCodila</a>.
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a href="#topo" class="wordmark">Fábrica de software com IA</a>
+        <div class="progress" aria-label="Progresso no curso">
+          <span class="progress-text"><span data-done-count>0</span><span class="pt-long"> de 10 passos feitos</span><span class="pt-short">/10</span></span>
+          <ol class="progress-boxes">
+            {
+              boxes.map((b, i) => (
+                <li>
+                  <a href={`#s${i + 1}`} aria-label={`Passo ${i + 1}`} data-box={i + 1}>
+                    <SketchSvg sketch={b.empty.sketch} width={26} height={26} title="" class="pb-empty" />
+                    <SketchSvg sketch={b.full.sketch} width={26} height={26} title="" class="pb-full" />
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+        <nav class="nav">
+          <a href="#passos">Passos</a>
+          <a href="#fontes">Fontes</a>
+          <a href={`${base}/coding.md`} download>coding.md</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero wrap" id="topo">
+        <h1>Monte sua própria<br /><span class="hl">fábrica de software com IA</span></h1>
+        <p class="lede">Um curso gratuito do zero, em 10 passos. Todo prompt e todo comando prontos para copiar.</p>
+        <div class="pick">
+          <a class="btn" href="#s1">Sou novo em agentes de código</a>
+          <a class="btn ghost" href="#s6">Já uso agentes de IA</a>
+        </div>
+        <p class="hero-note"><a href={`${base}/coding.md`} download>Baixar o coding.md</a>, o curso inteiro num arquivo que o seu agente lê com você.</p>
+      </section>
+
+      <section class="wrap block trust" aria-labelledby="trust-h">
+        <div class="trust-grid">
+          <div>
+            <h2 id="trust-h">Ordem de confiança, de baixo para cima</h2>
+            <p class="soft">Lauren Tan investe em camadas, nesta ordem. Cada uma segura a de cima.</p>
+            <div class="tabs" role="tablist" aria-label="Camadas">
+              {
+                trustLayers.map((l, i) => (
+                  <button role="tab" type="button" aria-selected={i === 0 ? 'true' : 'false'} data-layer={i} style={`--c: var(--${l.hue})`}>
+                    {l.name}
+                  </button>
+                ))
+              }
+            </div>
+            {
+              trustLayers.map((l, i) => (
+                <div class="layer-panel" data-panel={i} hidden={i !== 0}>
+                  <h3>{l.name}</h3>
+                  <p>{l.line}</p>
+                  <p class="soft">
+                    Veja nos passos <a href={`#s${l.steps[0]}`}>{l.steps[0]}</a> e <a href={`#s${l.steps[1]}`}>{l.steps[1]}</a>.
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+          <SketchSvg sketch={stack.sketch} width={stack.width} height={stack.height} title={stack.title} />
+        </div>
+      </section>
+
+      <section class="wrap block" aria-labelledby="quiz-h">
+        <div class="quiz-grid">
+          <div>
+            <h2 id="quiz-h">Por onde começar?</h2>
+            <p class="soft">Oito perguntas de sim ou não, uma para cada coisa que o curso ensina. O seu primeiro "Ainda não" é o passo por onde começar.</p>
+            <ol class="quiz">
+              {
+                quiz.map((q) => (
+                  <li data-quiz={q.step}>
+                    <span>{q.q}</span>
+                    <span class="quiz-btns" role="group">
+                      <button type="button" data-answer="yes">Sim</button>
+                      <button type="button" data-answer="no">Ainda não</button>
+                    </span>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+          <div class="quiz-result" aria-live="polite">
+            <p data-quiz-empty>Responda às perguntas e o seu primeiro passo aparece aqui.</p>
+            <p data-quiz-out hidden>
+              <span data-quiz-prefix>Comece pelo passo</span> <a data-quiz-link href="#s1" class="quiz-step">1</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap block" id="passos" aria-labelledby="steps-h">
+        <h2 id="steps-h">Os 10 passos</h2>
+        <div class="prose intro" set:html={md(course.intro)} />
+        <div class="climb">
+          <SketchSvg sketch={ladder.sketch} width={ladder.width} height={ladder.height} title={ladder.title} />
+        </div>
+        <div class="rungs">
+          {
+            rungs.map((r) => (
+              <div class="rung" style={`--c: var(--${r.hue})`}>
+                <strong>{r.name}</strong>
+                <span>{r.line}</span>
+                <em>{r.steps}</em>
+              </div>
+            ))
+          }
+        </div>
+        <ol class="step-list">
+          {
+            course.steps.map((s) => (
+              <li>
+                <a href={`#s${s.n}`}>
+                  <span class="num">{s.n}</span>
+                  <span>{s.title}</span>
+                  <span class="lvl">{s.level}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="wrap block setup" aria-labelledby="setup-h">
+        <h2 id="setup-h">Prepare seu projeto com um comando</h2>
+        <p class="soft">Rode dentro da pasta do projeto. Ele adiciona quatro arquivos e nunca sobrescreve um que você já tem.</p>
+        <div class="code">
+          <div class="code-bar"><span>macOS / Linux</span><button type="button" class="copy" data-copy>Copiar</button></div>
+          <pre><code>curl -fsSL {siteUrl}/setup.sh | bash</code></pre>
+        </div>
+        <div class="code">
+          <div class="code-bar"><span>Windows (PowerShell)</span><button type="button" class="copy" data-copy>Copiar</button></div>
+          <pre><code>irm {siteUrl}/setup.ps1 | iex</code></pre>
+        </div>
+        <p class="soft small">Leia o script antes de rodar: <a href={`${base}/setup.sh`}>setup.sh</a> e <a href={`${base}/setup.ps1`}>setup.ps1</a>. Depois abra o seu agente nessa pasta e digite: <code>Leia o coding.md e me conduza pelo passo 1 neste repo.</code></p>
+      </section>
+
+      <div class="tool-pick wrap" role="radiogroup" aria-label="Sua ferramenta">
+        <span>Sua ferramenta:</span>
+        {tools.map((t, i) => <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-tool={t}>{t}</button>)}
+      </div>
+
+      {course.steps.map((s) => <StepSection step={s} glossary={glossary} />)}
+
+      <section class="wrap block" id="glossario" aria-labelledby="gl-h">
+        <h2 id="gl-h">Palavras usadas no curso</h2>
+        <p class="soft">Na primeira vez que o curso usa uma destas palavras, ela aparece sublinhada com pontinhos. Passe o mouse ou toque para ler o que significa, ou leia todas aqui.</p>
+        <dl class="glossary">
+          {
+            page.glossary.map((g) => (
+              <div>
+                <dt>{g.term}</dt>
+                <dd>
+                  {g.def} <a href={`#s${g.step}`} class="soft">Visto no passo {g.step}</a>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section class="wrap block" id="fontes" aria-labelledby="src-h">
+        <h2 id="src-h">Fontes</h2>
+        <div class="prose sources" set:html={md(course.sources)} />
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p>
+          Esta é uma tradução e adaptação para o português de <a href={original} target="_blank" rel="noopener"><em>AI Software Factory: a free course from zero</em></a>, de <a href="https://x.com/0xCodila" target="_blank" rel="noopener">@0xCodila</a>. O conteúdo, a estrutura e os diagramas seguem o original. As citações foram traduzidas livremente; cada link leva à fonte original, em inglês. Arquivos e prompts de terceiros ficaram no idioma original.
+        </p>
+        <p>Versão em português por <a href="https://x.com/hdoria" target="_blank" rel="noopener">Hugo Doria</a>.</p>
+      </div>
+    </footer>
+
+    <div class="pop" role="tooltip" hidden></div>
+    <script src="../scripts/app.ts"></script>
+  </body>
+</html>
+
+<style>
+  .credit-bar {
+    background: var(--indigo-soft);
+    font-size: 14.5px;
+    padding: 8px 0;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .topbar-in {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 60px;
+  }
+  .wordmark {
+    font-weight: 650;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-inline: auto;
+  }
+  .progress-text {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .pt-short {
+    display: none;
+  }
+  @media (max-width: 820px) {
+    .pt-short {
+      display: inline;
+    }
+  }
+  .progress-boxes {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .progress-boxes a {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 44px;
+  }
+  .progress-boxes :global(svg) {
+    width: 22px;
+    grid-area: 1 / 1;
+  }
+  .progress-boxes :global(.pb-full) {
+    visibility: hidden;
+  }
+  .progress-boxes a.done :global(.pb-full) {
+    visibility: visible;
+  }
+  .nav {
+    display: flex;
+    gap: 18px;
+    font-size: 15px;
+  }
+  .nav a {
+    text-decoration: none;
+  }
+  .hero {
+    padding: 72px 0 40px;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6.4vw, 5rem);
+    margin: 0 0 20px;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+  }
+  .hl {
+    color: var(--indigo);
+  }
+  .lede {
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    max-width: 40ch;
+    margin: 0 0 28px;
+  }
+  .pick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .hero-note {
+    color: var(--ink-soft);
+    font-size: 16px;
+  }
+  .block {
+    padding: 56px 0;
+    border-top: 1.5px solid var(--line);
+  }
+  .block h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    margin: 0 0 12px;
+  }
+  .soft {
+    color: var(--ink-soft);
+  }
+  .small {
+    font-size: 15px;
+  }
+  .trust-grid,
+  .quiz-grid {
+    display: grid;
+    gap: 40px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 900px) {
+    .trust-grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+    .quiz-grid {
+      grid-template-columns: 7fr 5fr;
+    }
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+  }
+  .tabs button {
+    font: 500 15px/1 var(--sans);
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1.5px solid color-mix(in srgb, var(--ink) 25%, transparent);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .tabs button[aria-selected='true'] {
+    border-color: var(--c);
+    background: color-mix(in srgb, var(--c) 16%, transparent);
+  }
+  .layer-panel h3 {
+    font-size: 24px;
+    margin: 0 0 6px;
+  }
+  .quiz {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+    display: grid;
+    gap: 4px;
+  }
+  .quiz li {
+    display: grid;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  @media (min-width: 640px) {
+    .quiz li {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+  }
+  .quiz-btns {
+    display: flex;
+    gap: 8px;
+  }
+  .quiz-btns button {
+    font: 500 15px/1 var(--sans);
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1.5px solid color-mix(in srgb, var(--ink) 25%, transparent);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    min-width: 72px;
+  }
+  .quiz-btns button[aria-pressed='true'][data-answer='yes'] {
+    background: color-mix(in srgb, var(--sage) 22%, transparent);
+    border-color: var(--sage);
+  }
+  .quiz-btns button[aria-pressed='true'][data-answer='no'] {
+    background: color-mix(in srgb, var(--amber) 22%, transparent);
+    border-color: var(--amber);
+  }
+  .quiz-result {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+    border: 1.5px solid var(--ink);
+    border-radius: 14px;
+    padding: 28px;
+    background: var(--surface);
+    box-shadow: 8px 8px 0 color-mix(in srgb, var(--indigo) 30%, transparent);
+    font-size: 24px;
+    line-height: 1.25;
+  }
+  .quiz-result p {
+    margin: 0;
+  }
+  .quiz-step {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.6em;
+    padding: 0 0.2em;
+    border: 2px solid var(--indigo);
+    border-radius: 999px;
+    color: var(--indigo);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .climb {
+    margin: 28px 0 8px;
+  }
+  .rungs {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    margin-bottom: 28px;
+  }
+  .rung {
+    display: grid;
+    gap: 4px;
+    border-left: 4px solid var(--c);
+    padding-left: 12px;
+    font-size: 16px;
+  }
+  .rung em {
+    color: var(--ink-soft);
+    font-style: normal;
+    font-size: 14px;
+  }
+  .step-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 2px;
+  }
+  .step-list a {
+    display: grid;
+    grid-template-columns: 2.2em 1fr auto;
+    gap: 12px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--line);
+    text-decoration: none;
+  }
+  .step-list .num {
+    font-weight: 700;
+    color: var(--indigo);
+  }
+  .step-list .lvl {
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .tool-pick {
+    position: sticky;
+    top: 61px;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    background: var(--paper);
+    font-size: 15px;
+    border-top: 1.5px solid var(--line);
+  }
+  .tool-pick button {
+    font: 500 14px/1 var(--sans);
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .tool-pick button[aria-checked='true'] {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .glossary {
+    display: grid;
+    gap: 18px 40px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    margin: 28px 0 0;
+  }
+  .glossary dt {
+    font-weight: 700;
+  }
+  .glossary dd {
+    margin: 2px 0 0;
+    font-size: 16px;
+  }
+  .glossary dd a {
+    font-size: 14px;
+  }
+  .footer {
+    border-top: 1.5px solid var(--ink);
+    padding: 40px 0 64px;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .footer p {
+    max-width: 72ch;
+  }
+  @media (max-width: 820px) {
+    .wordmark,
+    .nav {
+      display: none;
+    }
+    .progress {
+      margin-inline: 0;
+      width: 100%;
+      justify-content: space-between;
+    }
+    .progress-boxes a {
+      width: 26px;
+    }
+    .progress-boxes :global(svg) {
+      width: 18px;
+    }
+    .pt-long {
+      display: none;
+    }
+    .tool-pick {
+      top: 45px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tool-pick > * {
+      flex: none;
+    }
+  }
+</style>

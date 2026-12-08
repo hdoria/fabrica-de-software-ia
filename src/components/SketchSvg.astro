@@ -1,0 +1,56 @@
+---
+import type { Sketch } from '../lib/sketch';
+
+interface Props {
+  sketch: Sketch;
+  width: number;
+  height: number;
+  title: string;
+  class?: string;
+}
+
+const { sketch, width, height, title, class: className } = Astro.props;
+---
+
+<svg
+  viewBox={`0 0 ${width} ${height}`}
+  class:list={['sketch', className]}
+  role="img"
+  aria-label={title}
+  fill="none"
+  data-draw
+>
+  {
+    sketch.marks.map((m, i) => (
+      <path
+        d={m.d}
+        stroke={m.stroke}
+        stroke-width={m.sw}
+        fill={m.fill ?? 'none'}
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        pathLength={m.dashed ? undefined : 1}
+        stroke-dasharray={m.dashed ? '6 7' : undefined}
+        class={m.dashed ? 'mk-dash' : m.kind === 'fill' ? 'mk-fill' : 'mk-line'}
+        style={`--i:${i}`}
+      />
+    ))
+  }
+  {
+    sketch.labels.map((l) => (
+      <text
+        x={l.x}
+        y={l.y}
+        text-anchor={l.anchor ?? 'middle'}
+        class:list={['sk-label', l.tone === 'soft' && 'sk-soft', l.mono && 'sk-mono', l.plain && 'sk-plain']}
+        style={`font-size:${l.size ?? 20}px;font-weight:${l.weight ?? 400}`}
+      >
+        {l.text.split('\n').map((line, k) => (
+          <tspan x={l.x} dy={k === 0 ? 0 : '1.2em'}>
+            {line}
+          </tspan>
+        ))}
+      </text>
+    ))
+  }
+</svg>
