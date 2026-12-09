@@ -256,7 +256,7 @@ const description = 'Curso gratuito em 10 passos, do primeiro agente de código 
     display: flex;
     align-items: center;
     gap: 24px;
-    min-height: 60px;
+    min-height: var(--topbar-h);
   }
   .wordmark {
     font-weight: 650;
@@ -504,7 +504,8 @@ const description = 'Curso gratuito em 10 passos, do primeiro agente de código 
   }
   .tool-pick {
     position: sticky;
-    top: 61px;
+    /* sits right under the topbar (tucked under its border so no content shows between them) */
+    top: calc(var(--topbar-h) + 1px);
     z-index: 10;
     display: flex;
     flex-wrap: wrap;
@@ -513,7 +514,7 @@ const description = 'Curso gratuito em 10 passos, do primeiro agente de código 
     padding: 10px 0;
     background: var(--paper);
     font-size: 15px;
-    border-top: 1.5px solid var(--line);
+    border-bottom: 1.5px solid var(--line);
   }
   .tool-pick button {
     font: 500 14px/1 var(--sans);
@@ -573,11 +574,28 @@ const description = 'Curso gratuito em 10 passos, do primeiro agente de código 
     .pt-long {
       display: none;
     }
+    /* full-bleed scroller: chips run to the screen edge and fade out to hint at more */
     .tool-pick {
-      top: 45px;
+      width: 100%;
+      padding-inline: 16px;
       flex-wrap: nowrap;
       overflow-x: auto;
       scrollbar-width: none;
+    }
+    /* sticks to the right edge while chips overflow; at the end of the scroll it only covers empty space */
+    .tool-pick::after {
+      content: '';
+      position: sticky;
+      right: -16px; /* sticky insets by the scroller's padding; reach the screen edge */
+      align-self: stretch;
+      flex: none;
+      width: 40px;
+      margin-block: -10px;
+      background: linear-gradient(to right, transparent, var(--paper));
+      pointer-events: none;
+    }
+    .tool-pick::-webkit-scrollbar {
+      display: none;
     }
     .tool-pick > * {
       flex: none;

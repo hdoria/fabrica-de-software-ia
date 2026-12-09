@@ -46,6 +46,7 @@
   --stone: #89867e;
   --code-bg: #ecebe8;
   --sans: 'Geist Variable', system-ui, sans-serif;
+  --topbar-h: 60px;
   --mono: 'MonoLisa', ui-monospace, Menlo, monospace;
   /* syntax highlight: palette roles, pulled toward ink in light mode for contrast */
   --tok-mix: 65%;
@@ -382,4 +383,10 @@ pre {
 .pop a {
   font-size: 13.5px;
   color: var(--ink-soft);
+}
+
+@media (max-width: 820px) {
+  :root {
+    --topbar-h: 52px;
+  }
 }
