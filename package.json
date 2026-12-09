@@ -9,10 +9,10 @@
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/geist-mono": "^5.3.1",
     "astro": "^7.4.14",
     "marked": "^18.4.1",
-    "roughjs": "^4.6.6"
+    "roughjs": "^4.6.6",
+    "shiki": "^4.6.1"
   },
   "engines": {
     "node": ">=22"

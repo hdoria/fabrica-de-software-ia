@@ -3,6 +3,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { Marked } from 'marked';
+import { createCssVariablesTheme, createHighlighter } from 'shiki';
 
 const contentDir = join(process.cwd(), 'content', 'pt');
 
@@ -135,12 +136,25 @@ export function loadCourse(): Course {
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+// Token colors come from CSS variables (global.css), so the palette and dark mode stay in one place.
+const theme = createCssVariablesTheme({ name: 'fsia', variablePrefix: '--shiki-', fontStyle: true });
+const highlighter = await createHighlighter({
+  themes: [theme],
+  langs: ['bash', 'json', 'markdown', 'powershell', 'python', 'ts', 'yaml'],
+});
+const highlighted = new Set(highlighter.getLoadedLanguages());
+
+export const codeBody = (text: string, lang: string | undefined) =>
+  lang && highlighted.has(lang)
+    ? highlighter.codeToHtml(text, { lang, theme: 'fsia' })
+    : `<pre><code>${escape(text)}</code></pre>`;
+
 const marked = new Marked({
   gfm: true,
   renderer: {
     code({ text, lang }) {
       const label = lang && !['text', 'markdown'].includes(lang) ? lang : '';
-      return `<div class="code"><div class="code-bar"><span>${escape(label)}</span><button type="button" class="copy" data-copy>Copiar</button></div><pre><code>${escape(text)}</code></pre></div>`;
+      return `<div class="code"><div class="code-bar"><span>${escape(label)}</span><button type="button" class="copy" data-copy>Copiar</button></div>${codeBody(text, lang)}</div>`;
     },
     link({ href, tokens }) {
       const inner = this.parser.parseInline(tokens);

@@ -1,5 +1,33 @@
 @import '@fontsource-variable/geist';
-@import '@fontsource-variable/geist-mono';
+
+@font-face {
+  font-family: 'MonoLisa';
+  src: url('../fonts/MonoLisa-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MonoLisa';
+  src: url('../fonts/MonoLisa-RegularItalic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MonoLisa';
+  src: url('../fonts/MonoLisa-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MonoLisa';
+  src: url('../fonts/MonoLisa-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* Hugo's palette: Paper canvas, Graphite ink, one primary (Indigo) and role colors in small doses. */
 :root {
@@ -18,7 +46,20 @@
   --stone: #89867e;
   --code-bg: #ecebe8;
   --sans: 'Geist Variable', system-ui, sans-serif;
-  --mono: 'Geist Mono Variable', ui-monospace, Menlo, monospace;
+  --mono: 'MonoLisa', ui-monospace, Menlo, monospace;
+  /* syntax highlight: palette roles, pulled toward ink in light mode for contrast */
+  --tok-mix: 65%;
+  --shiki-foreground: var(--ink);
+  --shiki-background: transparent;
+  --shiki-token-keyword: color-mix(in srgb, var(--indigo) var(--tok-mix), var(--ink));
+  --shiki-token-string: color-mix(in srgb, var(--sage) var(--tok-mix), var(--ink));
+  --shiki-token-string-expression: color-mix(in srgb, var(--sage) var(--tok-mix), var(--ink));
+  --shiki-token-function: color-mix(in srgb, var(--sky) var(--tok-mix), var(--ink));
+  --shiki-token-constant: color-mix(in srgb, var(--coral) var(--tok-mix), var(--ink));
+  --shiki-token-parameter: color-mix(in srgb, var(--crimson) var(--tok-mix), var(--ink));
+  --shiki-token-link: color-mix(in srgb, var(--sky) var(--tok-mix), var(--ink));
+  --shiki-token-comment: var(--ink-soft);
+  --shiki-token-punctuation: var(--ink-soft);
   color-scheme: light;
 }
 
@@ -38,6 +79,7 @@
     --crimson: #f17771;
     --stone: #a5a199;
     --code-bg: #2b2a27;
+    --tok-mix: 100%;
     color-scheme: dark;
   }
 }
@@ -65,14 +107,22 @@ body {
 }
 
 a {
-  color: inherit;
-  text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent);
+  color: var(--indigo);
+  text-decoration-color: color-mix(in srgb, var(--indigo) 40%, transparent);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.18em;
 }
 
 a:hover {
-  text-decoration-color: var(--ink);
+  text-decoration-color: var(--indigo);
+}
+
+/* navigation keeps the ink color; only content links are indigo */
+.wordmark,
+.nav a,
+.progress-boxes a,
+.step-list a {
+  color: inherit;
 }
 
 h1,
@@ -94,6 +144,7 @@ pre {
   background: var(--code-bg);
   padding: 0.08em 0.35em;
   border-radius: 5px;
+  overflow-wrap: anywhere;
 }
 
 .wrap {

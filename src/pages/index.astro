@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import SketchSvg from '../components/SketchSvg.astro';
 import StepSection from '../components/StepSection.astro';
-import { loadCourse, md, tools } from '../lib/course';
+import { codeBody, loadCourse, md, tools } from '../lib/course';
 import { loadPageStrings } from '../lib/page-strings';
 import { applyGlossary } from '../lib/glossary';
 import { trustLayers, trustStack, climb, rungs, progressBox } from '../diagrams/hero';
@@ -185,11 +185,11 @@ const description = 'Curso gratuito em 10 passos, do primeiro agente de código 
         <p class="soft">Rode dentro da pasta do projeto. Ele adiciona quatro arquivos e nunca sobrescreve um que você já tem.</p>
         <div class="code">
           <div class="code-bar"><span>macOS / Linux</span><button type="button" class="copy" data-copy>Copiar</button></div>
-          <pre><code>curl -fsSL {siteUrl}/setup.sh | bash</code></pre>
+          <Fragment set:html={codeBody(`curl -fsSL ${siteUrl}/setup.sh | bash`, 'bash')} />
         </div>
         <div class="code">
           <div class="code-bar"><span>Windows (PowerShell)</span><button type="button" class="copy" data-copy>Copiar</button></div>
-          <pre><code>irm {siteUrl}/setup.ps1 | iex</code></pre>
+          <Fragment set:html={codeBody(`irm ${siteUrl}/setup.ps1 | iex`, 'powershell')} />
         </div>
         <p class="soft small">Leia o script antes de rodar: <a href={`${base}/setup.sh`}>setup.sh</a> e <a href={`${base}/setup.ps1`}>setup.ps1</a>. Depois abra o seu agente nessa pasta e digite: <code>Leia o coding.md e me conduza pelo passo 1 neste repo.</code></p>
       </section>
