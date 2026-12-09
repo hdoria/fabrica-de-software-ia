@@ -8,7 +8,7 @@ Nível: Multiplicador
 
 - As [skills do Matt Pocock](https://github.com/mattpocock/skills) cobrem o loop inteiro: entrevista, spec, tickets, TDD, implementação, revisão, handoff. São pequenas e combináveis, funcionam com qualquer modelo, e a ideia é você forkar.
 - [Anthropic](https://code.claude.com/docs/en/best-practices): regra inegociável vive num hook, não em prosa. Mantenha pequeno o conjunto de regras forçadas: "Se um dia você se pegar com quarenta delas, a maioria provavelmente é preferência que o Claude poderia ter pesado sozinho."
-- Lauren Tan põe CLIs próprios dentro das skills, então os agentes reusam o mesmo CLI e o mesmo driver toda vez, "o que reduz o uso de token e ainda é testável" (palestra, 10:37). A stack de skills dela, a pstack, tem uma [port não oficial](https://github.com/michael-denyer/pstack-claude) pra Claude Code, Codex e Copilot.
+- [Lauren Tan](https://x.com/poteto) põe CLIs próprios dentro das skills, então os agentes reusam o mesmo CLI e o mesmo driver toda vez, "o que reduz o uso de token e ainda é testável" (palestra, 10:37). A stack de skills dela, a pstack, tem uma [port não oficial](https://github.com/michael-denyer/pstack-claude) pra Claude Code, Codex e Copilot.
 - O [Context7](https://github.com/upstash/context7) dá ao agente a documentação atual das libs que você usa, então ele pra de chutar API velha.
 
 ### Faça agora
@@ -256,7 +256,7 @@ Nível: Segurança
 ### Por que importa
 
 - [Karpathy](https://x.com/karpathy/status/2015883857489522876): "Eles ainda às vezes mudam ou removem comentários e código de que não gostam ou que não entenderam direito, como efeito colateral, mesmo quando isso é ortogonal à tarefa em questão." Então leia todo diff.
-- A [pstack-claude](https://raw.githubusercontent.com/michael-denyer/pstack-claude/HEAD/plugins/pstack/skills/poteto-mode/SKILL.md), port não oficial da pstack da Lauren Tan, acrescenta esta regra: "Nunca conte a sua própria revisão, os testes passando ou o CI como o veredito independente."
+- A [pstack-claude](https://raw.githubusercontent.com/michael-denyer/pstack-claude/HEAD/plugins/pstack/skills/poteto-mode/SKILL.md), port não oficial da pstack da [Lauren Tan](https://x.com/poteto), acrescenta esta regra: "Nunca conte a sua própria revisão, os testes passando ou o CI como o veredito independente."
 - [Anthropic](https://code.claude.com/docs/en/best-practices): o `/code-review` "revisa o diff num subagente novo que nunca viu a sua conversa".
 - O time da Lauren Tan passou a revisar por evidência: "o nosso processo de revisão de código encolheu pra olhar artefatos de verificação. Coisas como vídeos, screenshots, diagramas, verificação formal." (palestra, 9:48)
 

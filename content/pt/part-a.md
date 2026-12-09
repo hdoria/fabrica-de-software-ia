@@ -22,7 +22,7 @@ Nível: Mentalidade
 
 - Andrej Karpathy cunhou "vibe coding" em fevereiro de 2025: "Tem um jeito novo de programar que eu chamo de 'vibe coding', em que você se entrega de vez às vibes, abraça os exponenciais e esquece que o código existe." Nas palavras dele: "Não é tão ruim pra projetinho descartável de fim de semana, mas ainda é bem engraçado." ([post](https://x.com/karpathy/status/1886192184808149383))
 - Um ano depois, em 4 de fevereiro de 2026, ele [escolheu "engenharia agêntica"](https://x.com/karpathy/status/2019137879310836075) como o nome favorito da versão profissional: os agentes escrevem o código, e você direciona e verifica. No [post de 26 de janeiro de 2026](https://x.com/karpathy/status/2015883857489522876) ele descreveu a mudança de uns 20% de código feito por agente em novembro de 2025 pra uns 80% em dezembro de 2025.
-- Lauren Tan (time do GrokBot) sobre a fábrica de software: "Eu penso nisso como uma questão de confiança. Confiança cega não, e sim investir no ambiente dos seus agentes pra você poder confiar que eles vão fazer a coisa certa." (palestra "All Code Is Slop (Except Mine)", 1:23)
+- [Lauren Tan](https://x.com/poteto) (time do GrokBot) sobre a fábrica de software: "Eu penso nisso como uma questão de confiança. Confiança cega não, e sim investir no ambiente dos seus agentes pra você poder confiar que eles vão fazer a coisa certa." (palestra "All Code Is Slop (Except Mine)", 1:23)
 - As [boas práticas da Anthropic](https://code.claude.com/docs/en/best-practices) traçam a linha que este curso segue. Pro seu prompt, pro `CLAUDE.md` ou pra uma skill, "não existe *garantia*". Pra "um hook, uma regra de deny ou uma configuração gerenciada. O Claude Code aplica isso toda vez."
 
 ### Faça agora

@@ -7,7 +7,7 @@ Nível: Escala
 ### Por que importa
 
 - A [Anthropic](https://code.claude.com/docs/en/best-practices) lista cinco perguntas antes de você deixar uma tarefa rodando sozinha. Duas delas: "Ela consegue conferir o próprio trabalho?" e "O que ela pode tocar? Regras de permissão, `dontAsk`, o sandbox, um worktree, a única branch em que ela pode dar push."
-- Lauren Tan: "Fiz uma loucura mês passado e mandei 3.000 pull requests pra produção." Ela levou meses pra chegar lá, "boa parte deles enquanto eu dormia". (palestra, 0:42 e 1:42)
+- [Lauren Tan](https://x.com/poteto): "Fiz uma loucura mês passado e mandei 3.000 pull requests pra produção." Ela levou meses pra chegar lá, "boa parte deles enquanto eu dormia". (palestra, 0:42 e 1:42)
 - O Ralph loop de [Geoffrey Huntley](https://ghuntley.com/ralph/) faz um item por volta com contexto novo, guarda o estado em arquivos e deixa os testes reclamarem do trabalho ruim. Quando as permissões são puladas, o sandbox é a fronteira de segurança de verdade. [The Ralph Playbook](https://github.com/ClaytonFarr/ralph-playbook), de Clayton Farr: "Não é se vão te invadir, é quando. E qual é o raio da explosão?"
 - [Matt Pocock](https://cussid-huaz.github.io/agent-brain/concepts/ai/afk-implementation/) divide o trabalho em turno do dia (você planeja com o agente e escreve tickets) e turno da noite (agentes AFK implementam), segundo notas de terceiros sobre um dos vídeos dele.
 - [Andrew Ng](https://charonhub.deeplearning.ai/the-ai-engineering-skills-map-in-detail-using-coding-agents/) desconfia de execuções autônomas muito longas: "a utilidade prática de tarefas de horizonte muito longo... foi amplificada além da realidade."
@@ -234,7 +234,7 @@ Nível: Fábrica
 
 ### Por que importa
 
-- Lauren Tan: "antes de sair construindo uma fábrica de software... sempre que você corrigir seu agente, tente corrigir melhorando a base de código primeiro. Comece com uma regra de lint pra impedir novas ocorrências de anti-padrões e depois limpe os padrões antigos" (palestra, 15:11).
+- [Lauren Tan](https://x.com/poteto): "antes de sair construindo uma fábrica de software... sempre que você corrigir seu agente, tente corrigir melhorando a base de código primeiro. Comece com uma regra de lint pra impedir novas ocorrências de anti-padrões e depois limpe os padrões antigos" (palestra, 15:11).
 - O que o time dela consegue: "mês passado, nosso time mandou ridículos 11.000 pull requests pra produção", com PRs revertidos "estáveis em cerca de meio por cento" (13:39, 14:21).
 - [Matt Pocock](https://raw.githubusercontent.com/mattpocock/skills/main/README.md) mantém a base de código melhorando: `/retro` depois de uma sessão e `/improve-codebase-architecture` a cada poucos dias.
 - O [Warp Learn](https://www.warp.dev/learn/build-a-self-improving-software-factory/what-is-a-software-factory), um curso gratuito de fábrica, acrescenta pontuação (agentes dão nota às tarefas contra rubricas que você define) e automelhoria (um agente acha as tarefas com nota baixa e sugere mudanças no código ou nas skills do agente).

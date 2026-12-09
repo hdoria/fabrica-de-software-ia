@@ -8,7 +8,7 @@ Nível: Prompt
 
 - [Anthropic](https://code.claude.com/docs/en/best-practices): prompt específico ganha de prompt vago. Diga onde olhar, que teste escrever e qual padrão seguir.
 - O conselho do Karpathy, como o [README do andrej-karpathy-skills](https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/README.md) conta: dê critérios de sucesso ao agente em vez de passos, e deixe ele rodar em loop até todos passarem.
-- A primeira regra da Lauren Tan no [pstack](https://raw.githubusercontent.com/michael-denyer/pstack-claude/HEAD/plugins/pstack/skills/poteto-mode/SKILL.md): "Primeira mensagem → reafirme o objetivo do usuário e a menor mudança que atende a ele, depois siga."
+- A primeira regra da [Lauren Tan](https://x.com/poteto) no [pstack](https://raw.githubusercontent.com/michael-denyer/pstack-claude/HEAD/plugins/pstack/skills/poteto-mode/SKILL.md): "Primeira mensagem → reafirme o objetivo do usuário e a menor mudança que atende a ele, depois siga."
 - [Matt Pocock](https://github.com/mattpocock/skills) passa contexto entre sessões com `/handoff`, então cada sessão nova começa com o que precisa e nada além disso.
 
 ### Faça agora
@@ -212,7 +212,7 @@ Nível: Verificação
 
 ### Por que importa
 
-- Lauren Tan: "sempre que você estiver corrigindo seu agente, pense em como transformar aquilo numa verificação determinística, em vez de adicionar mais uma linha nas suas regras ou no seu AGENTS.md" (palestra, 3:08). E completa: "a maior parte do meu consumo de token vai pra verificação." (12:13)
+- [Lauren Tan](https://x.com/poteto): "sempre que você estiver corrigindo seu agente, pense em como transformar aquilo numa verificação determinística, em vez de adicionar mais uma linha nas suas regras ou no seu AGENTS.md" (palestra, 3:08). E completa: "a maior parte do meu consumo de token vai pra verificação." (12:13)
 - [Anthropic](https://code.claude.com/docs/en/best-practices): "Dê ao Claude algo que ele possa rodar e que volte como passou ou falhou. Com isso na mão, ele consegue seguir sozinho e você não precisa ficar olhando."
 - [Simon Willison](https://simonwillison.net/2025/Oct/7/vibe-engineering/): "se o seu projeto tem uma suíte de testes sólida, completa e estável, as ferramentas de programação agêntica voam com ela".
 - [Kent Beck](https://raw.githubusercontent.com/KentBeck/BPlusTree3/main/rust/docs/CLAUDE.md) mantém o agente em um teste por vez: "Sempre escreva um teste por vez, faça ele rodar, depois melhore a estrutura."

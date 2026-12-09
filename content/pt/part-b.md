@@ -6,7 +6,7 @@ Nível: Contexto
 
 ### Por que importa
 
-- Lauren Tan: "Agentes geram as saídas deles a partir das entradas... o seu código é uma das maiores entradas." Gambiarra e anti-padrão acabam "copiados pelo próximo agente, já que parecem o padrão estabelecido" (palestra, 3:01 e 4:33). Código limpo também é contexto.
+- [Lauren Tan](https://x.com/poteto): "Agentes geram as saídas deles a partir das entradas... o seu código é uma das maiores entradas." Gambiarra e anti-padrão acabam "copiados pelo próximo agente, já que parecem o padrão estabelecido" (palestra, 3:01 e 4:33). Código limpo também é contexto.
 - [Anthropic](https://code.claude.com/docs/en/best-practices): "Escreva só o que o Claude não consegue achar lendo o repo, ou o que ele gastaria tempo redescobrindo a cada sessão." Mantenha o `CLAUDE.md` abaixo de 200 linhas.
 - [Matt Pocock](https://aihero.dev/a-complete-guide-to-agents-md) mantém o arquivo da raiz minúsculo e joga o resto em arquivos separados, AGENTS.md aninhados ou skills, pro agente carregar só o que precisa agora. Ele chama isso de progressive disclosure.
 - Karpathy, citado no [README do andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills): "Os modelos assumem coisas erradas no seu lugar e saem tocando com elas sem conferir." As quatro regras desse repo fazem o agente declarar as suposições e perguntar.
